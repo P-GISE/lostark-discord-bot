@@ -94,19 +94,16 @@ export function calculateAbidosCraft(input: {
   const highGradeThreshold = 50 + recipe.B;
 
   while (true) {
-    if (remaining.A >= normalThreshold || remaining.B >= highGradeThreshold) {
-      if (
-        remaining.A >= normalThreshold &&
-        remaining.A / 100 >= remaining.B / 50
-      ) {
-        remaining.A -= 100;
-        remaining.P += 80;
-        normalToPowderCount += 1;
-      } else if (remaining.B >= highGradeThreshold) {
-        remaining.B -= 50;
-        remaining.P += 80;
-        highGradeToPowderCount += 1;
-      }
+    const canUseNormal = remaining.A >= normalThreshold;
+    const canUseHighGrade = remaining.B >= highGradeThreshold;
+    if (canUseNormal && (!canUseHighGrade || remaining.A / 100 >= remaining.B / 50)) {
+      remaining.A -= 100;
+      remaining.P += 80;
+      normalToPowderCount += 1;
+    } else if (canUseHighGrade) {
+      remaining.B -= 50;
+      remaining.P += 80;
+      highGradeToPowderCount += 1;
     }
 
     if (remaining.P >= 100) {
